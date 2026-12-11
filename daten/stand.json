@@ -1,0 +1,14 @@
+{
+ "abgerufen": "2026-12-11T23:40:53.778Z",
+ "anzahl": 926,
+ "sha256": "19d815576afe8a72fc5d39495e328148fe722baf1ec2d5c9867195c466a27943",
+ "inhalt": "f9d5cd2276fd23be6253b402c1e2ddeb23640eee14fb4eea155e997f65c1a2e3",
+ "heute": {
+  "datum": "2026-12-11",
+  "anzahl": 926,
+  "neu": 2,
+  "wiedergemeldet": 4,
+  "entfernt": 12,
+  "endeVerschoben": 11
+ }
+}
