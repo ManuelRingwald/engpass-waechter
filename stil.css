@@ -1,0 +1,2368 @@
+/* Engpass-Wächter – Stylesheet aus Design-Tokens (Tickets #19, #2): freundlich und warm, Akzent Pflaume,
+   Hauptbedienung unten in der Daumenzone. Alle Werte als CSS-Variablen; Hell/Dunkel folgt prefers-color-scheme,
+   data-theme="hell" / "dunkel" am <html> erzwingt ein Thema. Logische Eigenschaften (inline/block) für Rechts-nach-links. */
+
+/* ---------- Tokens ---------- */
+:root {
+    /* Farben – hell */
+    --grund: #faf6f0;
+    --flaeche: #ffffff;
+    --flaeche-2: #f3ece2;
+    --tinte: #2b241f;
+    --tinte-leise: #5e544b;
+    --linie: #e8dfd3;
+    --linie-stark: #8c8074;
+    --akzent: #76406f;
+    --akzent-hell: #f4e8f1;
+    --auf-akzent: #ffffff;
+    --gut: #2c6838;
+    --gut-hell: #e4f1e5;
+    --achtung: #875400;
+    --achtung-hell: #fcefd3;
+    --kritisch: #a0360e;
+    --kritisch-hell: #fbe5da;
+    --schatten-karte: 0 1px 2px rgba(43, 36, 31, 0.06), 0 6px 16px rgba(43, 36, 31, 0.06);
+    --schatten-gehoben: 0 12px 32px rgba(43, 36, 31, 0.22);
+    /* Umgekehrte Fläche für Bedienung, die keine Statusanzeige ist (z. B. „Entfernen“) – nie Rot */
+    --flaeche-umgekehrt: #2b241f;
+    --auf-umgekehrt: #faf6f0;
+    --schatten-leiste: 0 -1px 0 rgba(43, 36, 31, 0.08), 0 -8px 24px rgba(43, 36, 31, 0.08);
+
+    /* Abstände */
+    --a-1: 4px;
+    --a-2: 8px;
+    --a-3: 12px;
+    --a-4: 16px;
+    --a-5: 20px;
+    --a-6: 32px;
+    --a-7: 48px;
+    /* Radien */
+    --r-klein: 10px;
+    --r-knopf: 16px;
+    --r-karte: 24px;
+    --r-pille: 999px;
+    /* Bedienung */
+    --tippflaeche: 48px;
+    --wisch-breite: 112px;
+    /* an action, not a status: dark red (approved design, #74) */
+    --gefahr: var(--kritisch);
+    --suchfeld-hoehe: 52px;
+    --fokus-breite: 3px;
+    --fokus-abstand: 2px;
+    --tab-hoehe: 64px;
+    /* Höhe der festen Leisten unten; app.js misst sie nach (ResizeObserver). */
+    --dock-hoehe: calc(140px + env(safe-area-inset-bottom));
+
+    /* Schrift (17 px = 1 rem) */
+    --schrift-rund: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
+    --schrift-text: -apple-system, system-ui, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    /* Headings and key figures: at the standard size (17 px) 28, 22, 19 and 44 px. Above it they grow by the same
+       amount as the text, not by the same factor – as iOS does at its accessibility sizes (#22: „Title 1“ is 38–58 pt
+       at a body of 28–53 pt). Otherwise a title of two words fills half the screen and breaks inside a word. */
+    --gr-titel: min(1.6471rem, calc(1rem + 11px));
+    --zh-titel: 1.2143; /* 28/34 */
+    --gr-ueberschrift: min(1.2941rem, calc(1rem + 5px));
+    --zh-ueberschrift: 1.2727; /* 22/28 */
+    --gr-zwischen: min(1.1176rem, calc(1rem + 2px));
+    --zh-zwischen: 1.2632; /* 19/24 */
+    --gr-kennzahl: min(2.5882rem, calc(1rem + 27px));
+    --zh-kennzahl: 1.0909; /* 44/48 */
+    /* Symbols: standard, in a notice, in a status mark */
+    --sym: 24px;
+    /* round status circle in front of a row (#93) */
+    --status-kreis: 40px;
+    --sym-mittel: 20px;
+    --sym-klein: 18px;
+    --gr-text: 1rem;
+    --zh-text: 1.4706; /* 17/25 */
+    --gr-klein: max(15px, 0.8824rem);
+    --zh-klein: 1.4; /* 15/21, nie unter 15 px */
+
+    color-scheme: light;
+}
+/* Dunkel: automatisch (ohne Wahl) oder erzwungen */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="hell"]) {
+        --grund: #1a1714;
+        --flaeche: #25201c;
+        --flaeche-2: #2f2924;
+        --tinte: #f3ede6;
+        --tinte-leise: #bcb1a5;
+        --linie: #3a332d;
+        --linie-stark: #8a7e72;
+        --akzent: #ddadd6;
+        --akzent-hell: #37253a;
+        --auf-akzent: #16120f;
+        --gut: #8fd19e;
+        --gut-hell: #1c3123;
+        --achtung: #f0c56e;
+        --achtung-hell: #3a2e15;
+        --kritisch: #f4a27e;
+        --kritisch-hell: #3e2318;
+        --schatten-karte: none;
+        --schatten-gehoben: 0 12px 32px rgba(0, 0, 0, 0.6);
+        --flaeche-umgekehrt: #55493f;
+        --auf-umgekehrt: #f3ede6;
+        --schatten-leiste: 0 -1px 0 rgba(0, 0, 0, 0.6);
+        color-scheme: dark;
+    }
+}
+:root[data-theme="dunkel"] {
+    --grund: #1a1714;
+    --flaeche: #25201c;
+    --flaeche-2: #2f2924;
+    --tinte: #f3ede6;
+    --tinte-leise: #bcb1a5;
+    --linie: #3a332d;
+    --linie-stark: #8a7e72;
+    --akzent: #ddadd6;
+    --akzent-hell: #37253a;
+    --auf-akzent: #16120f;
+    --gut: #8fd19e;
+    --gut-hell: #1c3123;
+    --achtung: #f0c56e;
+    --achtung-hell: #3a2e15;
+    --kritisch: #f4a27e;
+    --kritisch-hell: #3e2318;
+    --schatten-karte: none;
+    --schatten-gehoben: 0 12px 32px rgba(0, 0, 0, 0.6);
+    --flaeche-umgekehrt: #55493f;
+    --auf-umgekehrt: #f3ede6;
+    --schatten-leiste: 0 -1px 0 rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
+}
+
+/* ---------- Grundlagen ---------- */
+* {
+    box-sizing: border-box;
+}
+html {
+    font-size: 106.25%; /* 17 px, falls -apple-system-body fehlt */
+    line-height: var(--zh-text);
+    touch-action: manipulation;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background: var(--grund);
+    /* Fokus und Sprungziele landen nie unter den Leisten unten (auch nicht unter „Rückgängig“) */
+    scroll-padding-block-end: calc(var(--dock-hoehe) + var(--rueckgaengig-hoehe, 0px) + var(--a-4));
+    scroll-padding-block-start: calc(env(safe-area-inset-top) + var(--a-2));
+}
+/* On-screen keyboard open (#85, set by keyboard.js): the page cannot be moved with the finger and does not bounce, so
+   the thumb bar stays calm above the keyboard. A swipe closes the keyboard instead (keyboard.js); pinching to zoom
+   stays possible. */
+:root[data-tastatur="offen"],
+:root[data-tastatur="offen"] body {
+    overscroll-behavior: none;
+    touch-action: pinch-zoom;
+}
+/* iOS-Textgröße (Dynamic Type) übernehmen */
+@supports (font: -apple-system-body) {
+    html {
+        font: -apple-system-body;
+    }
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    color: var(--tinte);
+    background: var(--grund);
+    font-family: var(--schrift-text);
+    font-size: var(--gr-text);
+    line-height: var(--zh-text);
+    /* Break long words only where needed and with hyphens (#22): never in the middle of „Dunkel“ at large text. */
+    overflow-wrap: break-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    -webkit-tap-highlight-color: transparent;
+    padding-block-start: calc(env(safe-area-inset-top) + var(--a-3));
+    padding-inline: calc(env(safe-area-inset-left) + var(--a-4))
+        calc(env(safe-area-inset-right) + var(--a-4));
+}
+h1,
+h2,
+h3,
+.kennzahl {
+    font-family: var(--schrift-rund);
+    color: var(--tinte);
+}
+h1,
+.titel {
+    font-size: var(--gr-titel);
+    line-height: var(--zh-titel);
+    font-weight: 700;
+    margin: var(--a-2) 0 var(--a-4);
+    letter-spacing: -0.01em;
+}
+h2,
+.ueberschrift {
+    letter-spacing: normal;
+    font-size: var(--gr-ueberschrift);
+    line-height: var(--zh-ueberschrift);
+    font-weight: 700;
+    margin: 0 0 var(--a-2);
+}
+h3,
+.zwischentitel {
+    font-size: var(--gr-zwischen);
+    line-height: var(--zh-zwischen);
+    font-weight: 600;
+    margin: 0 0 var(--a-1);
+}
+p {
+    margin: 0 0 var(--a-2);
+}
+p:last-child {
+    margin-block-end: 0;
+}
+a {
+    color: var(--akzent);
+}
+strong {
+    font-weight: 700;
+}
+.klein,
+.leise {
+    font-size: var(--gr-klein);
+    line-height: var(--zh-klein);
+}
+.leise {
+    color: var(--tinte-leise);
+}
+.nur-vorlesen,
+/* „Scannen“ next to the search field shows only the camera unless the bar is wide (#77, accessibility review): the
+   field must keep room for the 8 digits of a PZN. The name „Packung scannen“ stays for VoiceOver. */
+.scan-suche > span {
+    position: absolute !important;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+[hidden] {
+    display: none !important;
+}
+svg.sym {
+    inline-size: var(--sym);
+    block-size: var(--sym);
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+[dir="rtl"] .spiegeln {
+    transform: scaleX(-1);
+}
+
+/* Fokus: 3 px in Akzent, 2 px Abstand */
+:focus {
+    outline: none;
+}
+:focus-visible,
+input:focus,
+select:focus {
+    outline: var(--fokus-breite) solid var(--akzent);
+    outline-offset: var(--fokus-abstand);
+}
+
+/* ---------- Seitenaufbau ---------- */
+.inhalt {
+    max-inline-size: 640px;
+    margin-inline: auto;
+    min-block-size: calc(100dvh - env(safe-area-inset-top) - var(--a-3));
+    display: flex;
+    flex-direction: column;
+    /* Platz für die festen Leisten unten, damit nichts verdeckt bleibt. With the on-screen keyboard open the bar
+       stands higher by --tastatur-hub (keyboard.js): the content gets that much more room, so a field at its end
+       can still be brought above the bar. */
+    padding-block-end: calc(
+        var(--dock-hoehe) + var(--rueckgaengig-hoehe, 0px) + var(--a-4) + var(--tastatur-hub, 0px)
+    );
+}
+.kern,
+.mehr {
+    display: block;
+}
+/* Treffer erscheinen direkt über dem Suchfeld (Daumenzone). */
+.ansicht-suche {
+    margin-block-start: auto;
+    display: flex;
+    flex-direction: column;
+}
+.stand {
+    font-size: var(--gr-klein);
+    line-height: var(--zh-klein);
+    color: var(--tinte-leise);
+    margin: var(--a-4) 0 0;
+}
+
+/* ---------- Karten ---------- */
+.karte,
+.treffer {
+    background: var(--flaeche);
+    border-radius: var(--r-karte);
+    box-shadow: var(--schatten-karte);
+    border: 1px solid transparent;
+    padding: var(--a-5);
+    margin: 0 0 var(--a-4);
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="hell"]) .karte,
+    :root:not([data-theme="hell"]) .treffer {
+        border-color: var(--linie);
+    }
+}
+:root[data-theme="dunkel"] .karte,
+:root[data-theme="dunkel"] .treffer {
+    border-color: var(--linie);
+}
+.karte > h2 + p,
+.karte > h3 + p {
+    margin-block-start: var(--a-1);
+}
+.abschnitt {
+    margin: var(--a-5) 0 var(--a-2);
+}
+.abschnitt-titel {
+    font-family: var(--schrift-rund);
+    font-size: var(--gr-zwischen);
+    line-height: var(--zh-zwischen);
+    font-weight: 600;
+    margin: var(--a-5) 0 var(--a-3);
+}
+.trenner {
+    border: 0;
+    border-block-start: 1px solid var(--linie);
+    margin: var(--a-4) 0;
+}
+
+/* Statuskarte oben auf der Detailseite */
+.statuskarte .kopfzeile {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--a-2) var(--a-3);
+    margin-block-end: var(--a-3);
+}
+.statuskarte .kopfzeile h1,
+.statuskarte .kopfzeile h2 {
+    min-inline-size: 0;
+    margin: 0;
+}
+.kernaussage {
+    font-weight: 700;
+    font-size: var(--gr-text);
+}
+.zeitraum {
+    font-size: var(--gr-klein);
+    color: var(--tinte-leise);
+}
+
+/* Große Zahl */
+.kennzahl-satz .kennzahl {
+    display: block;
+}
+.kennzahl-satz .status {
+    display: block;
+}
+.kennzahl {
+    font-size: var(--gr-kennzahl);
+    line-height: var(--zh-kennzahl);
+    font-weight: 700;
+    margin: var(--a-2) 0 var(--a-1);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Statusmarken: immer Symbol + Wort ---------- */
+.marke {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding-block: 4px;
+    padding-inline: 10px 12px;
+    border-radius: var(--r-pille);
+    font-size: var(--gr-klein);
+    line-height: var(--zh-klein);
+    font-weight: 600;
+    background: var(--flaeche-2);
+    color: var(--tinte);
+    max-inline-size: 100%;
+}
+.marke svg.sym {
+    inline-size: var(--sym-klein);
+    block-size: var(--sym-klein);
+    stroke-width: 2.2;
+}
+.marke.gut {
+    background: var(--gut-hell);
+    color: var(--gut);
+}
+.marke.achtung {
+    background: var(--achtung-hell);
+    color: var(--achtung);
+}
+.marke.kritisch {
+    background: var(--kritisch-hell);
+    color: var(--kritisch);
+}
+.marke.info {
+    background: var(--akzent-hell);
+    color: var(--akzent);
+}
+.marke.neu {
+    background: var(--akzent-hell);
+    color: var(--tinte);
+    font-weight: 600;
+}
+/* Textfarbe in Marken: Wort in Statusfarbe ist auf der hellen Fläche kontraststark genug (siehe abgabe/design). */
+
+/* ---------- Hinweise als Balken bei der Aussage ---------- */
+.balken {
+    display: flex;
+    gap: var(--a-3);
+    align-items: flex-start;
+    padding: var(--a-3) var(--a-4);
+    margin: 0 0 var(--a-3);
+    border-radius: var(--r-knopf);
+    background: var(--achtung-hell);
+    color: var(--tinte);
+    border-inline-start: 4px solid var(--achtung);
+    font-size: var(--gr-klein);
+    line-height: var(--zh-klein);
+}
+.balken.kritisch {
+    background: var(--kritisch-hell);
+    border-inline-start-color: var(--kritisch);
+}
+.balken svg.sym {
+    color: var(--achtung);
+    margin-block-start: -1px;
+}
+/* Veraltete Daten (Prüfung 9: data-testid="daten-veraltet") */
+.marke.alt {
+    display: flex;
+    border-radius: var(--r-knopf);
+    padding: var(--a-3) var(--a-4);
+    margin: 0 0 var(--a-3);
+    background: var(--achtung-hell);
+    color: var(--tinte);
+    border-inline-start: 4px solid var(--achtung);
+    font-weight: 600;
+}
+.hinweise:empty {
+    display: none;
+}
+
+/* ---------- Knöpfe ---------- */
+.knopf {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--a-2);
+    min-block-size: var(--tippflaeche);
+    min-inline-size: var(--tippflaeche);
+    padding: 10px var(--a-5);
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    /* A word longer than the button breaks inside it instead of running out (largest text sizes, #22). */
+    overflow-wrap: anywhere;
+    border-radius: var(--r-knopf);
+    border: 1.5px solid var(--akzent);
+    background: var(--akzent);
+    color: var(--auf-akzent);
+    cursor: pointer;
+}
+.knopf.zweit {
+    background: var(--flaeche);
+    color: var(--akzent);
+    border-color: var(--linie-stark);
+}
+.knopf.breit {
+    inline-size: 100%;
+}
+.knopfreihe {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--a-2);
+    margin-block-start: var(--a-3);
+}
+.knopfreihe .knopf {
+    flex: 1 1 auto;
+}
+.link-knopf {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    padding: 0 var(--a-1);
+    background: none;
+    border: 0;
+    font: inherit;
+    font-weight: 600;
+    color: var(--akzent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+/* Listen aus antippbaren Zeilen (Meine, Treffer, Neuigkeiten, Mehr) */
+.zeilen {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.zeilen > li + li {
+    border-block-start: 1px solid var(--linie);
+}
+.zeile {
+    display: flex;
+    align-items: center;
+    gap: var(--a-3);
+    inline-size: 100%;
+    min-block-size: 56px;
+    padding: var(--a-3) var(--a-1);
+    font: inherit;
+    color: var(--tinte);
+    text-align: start;
+    background: none;
+    border: 0;
+    border-radius: var(--r-klein);
+    cursor: pointer;
+}
+.zeile .mitte {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.zeile .name {
+    font-weight: 700;
+}
+.zeile .meta {
+    font-size: var(--gr-klein);
+    line-height: var(--zh-klein);
+    color: var(--tinte-leise);
+}
+.zeile .marke {
+    align-self: flex-start;
+    margin-block-start: 4px;
+}
+.zeile > svg.sym {
+    color: var(--tinte-leise);
+}
+.zeile .vorne {
+    color: var(--akzent);
+}
+.karte.liste {
+    padding-block: var(--a-2);
+    padding-inline: var(--a-4);
+}
+
+/* Treffer: Zeilen in einer Karte über dem Suchfeld, wie in „Meine“ (#93) */
+.treffer {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    overflow: clip;
+}
+.treffer > li + li {
+    border-block-start: 1px solid var(--linie);
+}
+.treffer:empty {
+    display: none;
+}
+.treffer button {
+    display: flex;
+    align-items: center;
+    gap: var(--a-3);
+    inline-size: 100%;
+    min-block-size: 56px;
+    padding: var(--a-3) var(--a-4);
+    font: inherit;
+    font-weight: 700;
+    color: var(--tinte);
+    text-align: start;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    cursor: pointer;
+}
+.treffer button .mitte {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+}
+.treffer .meta {
+    display: block;
+    font-weight: 400;
+    font-size: var(--gr-klein);
+    line-height: var(--zh-klein);
+    color: var(--tinte-leise);
+}
+.treffer button > svg.sym {
+    color: var(--tinte-leise);
+}
+.treffer .marke {
+    margin-block-start: var(--a-1);
+    font-weight: 600;
+}
+.treffer li.leise {
+    padding: var(--a-3) var(--a-4);
+}
+
+/* ---------- Aufklapper ---------- */
+.aufklapp {
+    background: var(--flaeche-2);
+    border-radius: var(--r-knopf);
+    margin: var(--a-3) 0 0;
+}
+.aufklapp > summary {
+    display: flex;
+    align-items: center;
+    gap: var(--a-2);
+    min-block-size: var(--tippflaeche);
+    padding: var(--a-2) var(--a-4);
+    font-weight: 600;
+    color: var(--tinte);
+    list-style: none;
+    cursor: pointer;
+    border-radius: var(--r-knopf);
+}
+/* A heading as the label of a section that opens (#22): it looks like the summary text. */
+.aufklapp > summary > .aufklapp-titel {
+    font: inherit;
+    margin: 0;
+}
+.aufklapp > summary::-webkit-details-marker {
+    display: none;
+}
+.aufklapp > summary::after {
+    content: "";
+    margin-inline-start: auto;
+    flex: none;
+    inline-size: 10px;
+    block-size: 10px;
+    border-inline-end: 2px solid currentColor;
+    border-block-end: 2px solid currentColor;
+    transform: rotate(45deg);
+    margin-block-start: -4px;
+}
+.aufklapp[open] > summary::after {
+    transform: rotate(-135deg);
+    margin-block-start: 4px;
+}
+/* Right to left (#21): the corner is drawn from the other side, so it turns the other way – the arrow still points
+   down when closed and up when open. */
+[dir="rtl"] .aufklapp > summary::after {
+    transform: rotate(-45deg);
+}
+[dir="rtl"] .aufklapp[open] > summary::after {
+    transform: rotate(135deg);
+}
+.aufklapp > :not(summary) {
+    margin-inline: var(--a-4);
+}
+.aufklapp > :last-child:not(summary) {
+    margin-block-end: var(--a-4);
+}
+.karte.aufklapp {
+    background: var(--flaeche);
+    padding: 0;
+}
+.karte.aufklapp > summary {
+    min-block-size: 56px;
+    padding: var(--a-3) var(--a-5);
+    font-family: var(--schrift-rund);
+    font-size: var(--gr-zwischen);
+}
+.karte.aufklapp > :not(summary) {
+    margin-inline: var(--a-5);
+}
+.karte.aufklapp > :last-child:not(summary) {
+    margin-block-end: var(--a-5);
+}
+/* The last child may be hidden (the infection figures without data): then the one before it keeps the distance. */
+.karte.aufklapp > :not(summary):has(+ [hidden]:last-child) {
+    margin-block-end: var(--a-5);
+}
+
+/* ---------- Eingaben ---------- */
+.feldtitel {
+    display: block;
+    font-weight: 600;
+    margin: var(--a-3) 0 6px;
+}
+input[type="search"],
+input[type="text"],
+select {
+    inline-size: 100%;
+    min-block-size: var(--tippflaeche);
+    padding: 10px 14px;
+    font: inherit;
+    font-size: max(16px, 1rem);
+    color: var(--tinte);
+    background: var(--flaeche);
+    border: 1.5px solid var(--linie-stark);
+    border-radius: var(--r-knopf);
+    -webkit-appearance: none;
+    appearance: none;
+}
+select {
+    /* Room for the arrow (it ends 22 px before the edge) – not more, so a short value such as „weiß nicht“ stays on
+       one line also with a wider font. */
+    padding-inline-end: 34px;
+    /* A choice shows every value whole (#22): what does not fit on one line wraps onto the next, and the choice grows
+       with it (WebKit lets the shown value wrap). Where a browser cannot wrap it, the value ends with „…“. */
+    white-space: normal;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    text-overflow: ellipsis;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--tinte-leise) 50%),
+        linear-gradient(135deg, var(--tinte-leise) 50%, transparent 50%);
+    background-position:
+        calc(100% - 22px) 50%,
+        calc(100% - 16px) 50%;
+    background-size: 6px 6px;
+    background-repeat: no-repeat;
+}
+[dir="rtl"] select {
+    background-position:
+        16px 50%,
+        22px 50%;
+}
+/* Number and unit of a strength stand side by side in equal parts and on one line (#22): the labels in one row, the
+   fields in the next and equally high – so a label that wraps or a unit that needs two lines never pushes one field
+   out of line, also at the sizes between the usual and the large text. At large text they stand below each other. */
+.zahl-einheit {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+    column-gap: var(--a-2);
+}
+.zahl-einheit > div {
+    display: contents;
+}
+.zahl-einheit label {
+    align-self: end;
+}
+:root[data-schrift="gross"] .zahl-einheit {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-flow: row;
+}
+:root[data-schrift="gross"] .zahl-einheit > div + div > label {
+    margin-block-start: calc(var(--a-3) + var(--a-2));
+}
+.eingabe-bereich {
+    background: var(--flaeche-2);
+    border-radius: var(--r-karte);
+    padding: var(--a-4);
+    margin-block-start: var(--a-3);
+}
+.rueckmeldung {
+    color: var(--gut);
+    font-weight: 600;
+    margin: var(--a-2) 0 0;
+}
+.rueckmeldung.fehler {
+    color: var(--kritisch);
+}
+.vorschlag {
+    border: 1.5px solid var(--akzent);
+    border-radius: var(--r-knopf);
+    padding: var(--a-3) var(--a-4);
+    margin: 0 0 var(--a-3);
+    background: var(--akzent-hell);
+}
+.vorschlag p {
+    margin: 0 0 var(--a-2);
+    font-weight: 600;
+}
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--a-2);
+    margin: var(--a-2) 0 0;
+}
+.chips .knopf {
+    padding-inline: var(--a-4);
+    border-radius: var(--r-pille);
+    font-weight: 600;
+}
+
+/* Gruppen der Meldungen */
+.gruppe {
+    border-block-start: 1px solid var(--linie);
+    padding-block-start: var(--a-4);
+    margin-block-start: var(--a-4);
+}
+.gruppe:first-of-type {
+    border-block-start: 0;
+    padding-block-start: 0;
+    margin-block-start: var(--a-2);
+}
+.hersteller-liste {
+    margin: var(--a-1) 0 var(--a-2);
+    padding-inline-start: var(--a-5);
+}
+.hersteller-liste li {
+    margin: 2px 0;
+}
+.status {
+    font-weight: 600;
+}
+.status.eigen {
+    border-inline-start: 4px solid var(--akzent);
+    padding-inline-start: var(--a-3);
+}
+
+/* Quellen */
+.quellen {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.quellen li + li {
+    margin-block-start: var(--a-4);
+    padding-block-start: var(--a-4);
+    border-block-start: 1px solid var(--linie);
+}
+.quellen a,
+.karte a.link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    padding: 0 2px;
+    color: var(--akzent);
+    font-weight: 600;
+    text-underline-offset: 3px;
+}
+
+/* Segmentschalter (Erscheinungsbild) */
+.segment {
+    display: flex;
+    padding: var(--a-1);
+    gap: var(--a-1);
+    background: var(--flaeche-2);
+    border-radius: var(--r-pille);
+}
+.segment button {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    min-block-size: var(--tippflaeche);
+    padding: 6px var(--a-1);
+    font: inherit;
+    font-size: var(--gr-klein);
+    line-height: 1.25;
+    font-weight: 600;
+    color: var(--tinte);
+    overflow-wrap: break-word;
+    hyphens: auto;
+    background: transparent;
+    border: 0;
+    border-radius: var(--r-pille);
+    cursor: pointer;
+}
+.segment button[aria-pressed="true"] {
+    background: var(--flaeche);
+    color: var(--akzent);
+    box-shadow: var(--schatten-karte);
+    outline: 1.5px solid var(--akzent);
+    outline-offset: -1.5px;
+}
+/* The focus ring stays visible on the chosen option too (#22, WCAG 2.4.7). */
+.segment button[aria-pressed="true"]:focus-visible {
+    outline: var(--fokus-breite) solid var(--akzent);
+    outline-offset: var(--fokus-abstand);
+}
+
+/* Leerzustand */
+.leer {
+    text-align: center;
+    padding: var(--a-6) var(--a-5);
+}
+.leer .bild {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 56px;
+    block-size: 56px;
+    border-radius: var(--r-pille);
+    background: var(--akzent-hell);
+    color: var(--akzent);
+    margin-block-end: var(--a-3);
+}
+.leer .bild svg.sym {
+    inline-size: 28px;
+    block-size: 28px;
+}
+
+/* ---------- Feste Leisten unten (Daumenzone) ---------- */
+.dock {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 10;
+    background: var(--flaeche);
+    box-shadow: var(--schatten-leiste);
+    border-start-start-radius: var(--r-karte);
+    border-start-end-radius: var(--r-karte);
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+    padding-block-end: env(safe-area-inset-bottom);
+}
+/* Weicher Übergang über der Leiste; fängt keine Berührungen ab */
+.dock::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 100%;
+    block-size: var(--a-4);
+    background: linear-gradient(to bottom, transparent, var(--grund));
+    pointer-events: none;
+}
+.dock-innen {
+    max-inline-size: 640px;
+    margin-inline: auto;
+}
+.suchleiste {
+    /* The width of the bar decides whether „Scannen“ shows its word (below, #77). */
+    container-type: inline-size;
+    padding: var(--a-3) var(--a-4) 0;
+    display: flex;
+    align-items: center;
+    gap: var(--a-2);
+}
+.suchleiste .suchfeld {
+    flex: 1 1 0;
+    min-inline-size: 0;
+}
+/* „Scannen“ next to the search field (#77): in the thumb zone, as round as the field. */
+.scan-suche {
+    position: relative;
+    flex: none;
+    min-block-size: var(--suchfeld-hoehe);
+    min-inline-size: var(--suchfeld-hoehe);
+    border-radius: var(--r-pille);
+    padding-inline: var(--a-2);
+}
+/* Wide bar (tablet, landscape): the word „Scannen“ is shown next to the camera. */
+@container (min-width: 30em) {
+    .scan-suche {
+        padding-inline: var(--a-3);
+    }
+    .scan-suche > span {
+        position: static !important;
+        inline-size: auto;
+        block-size: auto;
+        overflow: visible;
+        clip: auto;
+        clip-path: none;
+    }
+}
+/* Large text: once something is typed, „Scannen“ steps aside and the field takes the whole width – a whole PZN stays
+   visible even at 320 px (#77). With an empty field (or after „Suche löschen“) the camera is back. */
+:root[data-schrift="gross"] .suchleiste:has(input:not(:placeholder-shown)) .scan-suche {
+    display: none;
+}
+/* Large text: no magnifier inside the field, so a whole PZN stays visible even at 320 px (#77). */
+:root[data-schrift="gross"] .suchfeld > svg.sym {
+    display: none;
+}
+:root[data-schrift="gross"] .suchfeld input[type="search"] {
+    padding-inline-start: var(--a-4);
+}
+/* Room for the typed text: the space of „Suche löschen“ is kept only while that button is shown. */
+.suchfeld:has(> .loeschen[hidden]) input[type="search"] {
+    padding-inline-end: var(--a-4);
+}
+/* A status word that cannot be hyphenated („Versorgungskritisch“) never widens the page (#22). */
+.marke {
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+}
+/* Calm lines for a typed PZN (#77): counter and hints with symbol, no error colour. */
+.treffer .pzn-hinweis {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--a-2);
+    padding: var(--a-2) var(--a-1);
+    color: var(--tinte-leise);
+}
+.treffer .pzn-hinweis svg.sym {
+    inline-size: 1.25em;
+    block-size: 1.25em;
+}
+.suchfeld {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.suchfeld > svg.sym {
+    position: absolute;
+    inset-inline-start: 16px;
+    color: var(--tinte-leise);
+    pointer-events: none;
+}
+.suchfeld input[type="search"] {
+    border-radius: var(--r-pille);
+    /* A hint that does not fit (large text) ends with „…“ instead of being cut; the label holds the whole text. */
+    text-overflow: ellipsis;
+    min-block-size: var(--suchfeld-hoehe);
+    padding-inline: 48px 52px;
+    background: var(--grund);
+    border-color: var(--linie-stark);
+}
+.suchfeld input::-webkit-search-cancel-button,
+.suchfeld input::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+}
+.suchfeld input::placeholder {
+    color: var(--tinte-leise);
+    opacity: 1;
+}
+.loeschen {
+    position: absolute;
+    inset-inline-end: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--tippflaeche);
+    block-size: var(--tippflaeche);
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: var(--r-pille);
+    color: var(--tinte-leise);
+    cursor: pointer;
+}
+.aktionsleiste {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--a-3);
+    padding: var(--a-3) var(--a-4) 0;
+}
+.aktionsleiste .knopf {
+    flex: 1 1 0;
+    min-inline-size: 0;
+}
+.aktionsleiste .knopf.zweit {
+    flex: 0 1 auto;
+}
+
+/* Notice „Neue Version da.“ at the top of the content (#22: not in the fixed bar, which must stay small at large
+   text). One line: text, then „Später“ and „Jetzt laden“; it wraps only at large text (#31). */
+.neue-version {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--a-1) var(--a-2);
+    margin-block-end: var(--a-3);
+    padding-block: var(--a-1);
+    padding-inline: var(--a-3) var(--a-1);
+    background: var(--akzent-hell);
+    border: 1.5px solid var(--akzent);
+    border-radius: var(--r-knopf);
+}
+.neue-version-text {
+    flex: 1 0 auto;
+    margin: 0;
+    font-size: var(--gr-klein);
+    line-height: var(--zh-klein);
+    font-weight: 600;
+    color: var(--tinte);
+    white-space: nowrap;
+}
+.neue-version-knoepfe {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--a-1);
+    margin-inline-start: auto;
+}
+.neue-version .link-knopf {
+    min-block-size: var(--tippflaeche);
+    min-inline-size: var(--tippflaeche);
+    padding-inline: var(--a-1);
+}
+.neue-version .knopf {
+    padding-inline: var(--a-3);
+    white-space: nowrap;
+}
+.version {
+    margin: var(--a-4) var(--a-1) 0;
+}
+/* Geführte Auswahl und Mein Produkt (#18) */
+.frage-wirkstoff {
+    margin: 0 0 var(--a-1);
+    font-weight: 600;
+    color: var(--tinte-leise);
+}
+.frage h1 {
+    margin-block-end: var(--a-1);
+}
+.chips.wahl {
+    margin-block: var(--a-3);
+}
+.chips.wahl .knopf {
+    min-inline-size: 64px;
+}
+.knopf:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+.listen-titel {
+    margin: var(--a-2) 0 var(--a-1);
+}
+.produkte .zeile svg.gedreht {
+    transform: rotate(90deg);
+}
+.produkt-details {
+    padding: 0 var(--a-1) var(--a-3);
+}
+.produkt-details p {
+    margin: 0 0 var(--a-2);
+}
+.hinweis-info {
+    display: flex;
+    gap: var(--a-2);
+    align-items: flex-start;
+    margin: var(--a-3) var(--a-1);
+    color: var(--tinte-leise);
+    font-size: var(--gr-klein);
+    line-height: var(--zh-klein);
+}
+/* The text next to the symbol may get narrower than its longest word (large text, #22). */
+.hinweis-info > span,
+.vorab-hinweis > span,
+.pzn-hinweis > span,
+.balken > span {
+    min-inline-size: 0;
+}
+.hinweis-info svg.sym {
+    color: var(--akzent);
+    flex: none;
+    inline-size: var(--sym-mittel);
+    block-size: var(--sym-mittel);
+    margin-block-start: 1px;
+}
+.hinweis-info.gut svg.sym {
+    color: var(--gut);
+}
+.hinweis-info.achtung svg.sym {
+    color: var(--achtung);
+}
+.unter-liste {
+    margin: 0 0 var(--a-3);
+}
+.unter-liste .link-knopf {
+    min-block-size: var(--tippflaeche);
+}
+.pzn-karte {
+    border-radius: var(--r-knopf);
+    padding: var(--a-3) var(--a-4);
+    margin: var(--a-3) 0;
+}
+.pzn-karte.achtung {
+    background: var(--achtung-hell);
+}
+.pzn-karte.gut {
+    background: var(--gut-hell);
+}
+.pzn-karte .status {
+    font-weight: 600;
+    margin-block-start: var(--a-2);
+}
+#pzn-eingabe {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+}
+/* Apotheken in der Nähe (#15) */
+a.knopf {
+    text-decoration: none;
+}
+.ort-zeile .knopf {
+    flex: none;
+    white-space: nowrap;
+}
+.apo-einstieg {
+    justify-content: flex-start;
+    text-align: start;
+    gap: var(--a-3);
+    margin-block-start: var(--a-3);
+    padding-block: var(--a-3);
+}
+.apo-einstieg .mitte,
+.notdienst-tel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+/* The two lines of the button may get narrower than their longest word and then break inside it – otherwise they run
+   out of the button at the largest text sizes (#22). */
+.apo-einstieg .mitte {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+}
+.apo-einstieg .mitte > * {
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+}
+.unterzeile {
+    font-size: var(--gr-klein);
+    line-height: var(--zh-klein);
+    font-weight: 400;
+    opacity: 0.9;
+}
+.notdienst {
+    border: 1.5px solid var(--akzent);
+}
+.notdienst .knopfreihe .knopf {
+    flex: 1 1 200px;
+}
+.notdienst-tel > span:first-child {
+    white-space: nowrap;
+}
+.notdienst-tel {
+    align-items: center;
+}
+.ort-zeile {
+    display: flex;
+    gap: var(--a-2);
+}
+.ort-zeile input {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+}
+.apo-ort {
+    margin: var(--a-3) var(--a-1);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--a-1);
+}
+.apo-ort .link-knopf {
+    min-block-size: var(--tippflaeche);
+}
+/* Choice of places with the same name (#50): clearly apart from the filter below. */
+.apo-auswahl {
+    margin-block: var(--a-3) var(--a-5);
+}
+/* Own input of the strength inside the question card (#41): room below the dividing line. */
+.selbst-eingeben {
+    padding-block-start: var(--a-4);
+    margin-block-start: var(--a-5);
+}
+.selbst-eingeben h2 {
+    margin-block-start: 0;
+}
+.apo-filter {
+    margin: var(--a-2) 0;
+}
+.apo-status {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--a-1);
+    font-size: var(--gr-klein);
+    line-height: var(--zh-klein);
+    font-weight: 600;
+    margin-block-start: 2px;
+}
+.apo-status svg.sym {
+    inline-size: 1.25em;
+    block-size: 1.25em;
+}
+.apo-status.offen {
+    color: var(--gut);
+}
+.apo-status.zu {
+    color: var(--tinte-leise);
+}
+.apo-status.unbekannt,
+.apo-status.feiertag {
+    color: var(--achtung);
+}
+.apo-zeiten {
+    margin: 0 0 var(--a-2);
+    padding-inline-start: 1.1em;
+    color: var(--tinte-leise);
+}
+.apo-fuss {
+    margin: var(--a-3) var(--a-1) 0;
+}
+.karte-hinweis {
+    margin-block-start: var(--a-2);
+}
+.blatt-hintergrund {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    background: rgba(20, 16, 12, 0.45);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+.blatt {
+    inline-size: 100%;
+    max-inline-size: 640px;
+    background: var(--flaeche);
+    border-start-start-radius: var(--r-karte);
+    border-start-end-radius: var(--r-karte);
+    padding: var(--a-5) var(--a-4) calc(var(--a-4) + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: var(--a-2);
+    box-shadow: var(--schatten-leiste);
+    /* Large text (#22): the sheet scrolls instead of being cut off at the top (overflow-y: Safari has no
+       overflow-block); scrolling in it does not move the page behind. */
+    max-block-size: calc(100dvh - env(safe-area-inset-top));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+/* The parts of a sheet keep their height: when they need more room than the screen has (large text), the sheet
+   scrolls. Shrinking them instead let the words of one button run into the next (#22). */
+.blatt > * {
+    flex-shrink: 0;
+}
+/* Product from the test data (#79): calm, without a state of supply. */
+.pzn-karte.testprodukt {
+    margin-block-start: var(--a-2);
+    background: var(--flaeche-2);
+}
+.pzn-karte.testprodukt .name {
+    font-weight: 600;
+    margin-block-start: var(--a-1);
+}
+/* Camera picture for „Packung scannen“ (#43) */
+.scan-knopf {
+    margin-block: var(--a-2);
+}
+.scan-rahmen {
+    border-radius: var(--r-knopf);
+    overflow: hidden;
+    background: var(--flaeche-2);
+    aspect-ratio: 4 / 3;
+}
+.scan-bild {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+}
+.blatt .link-knopf {
+    align-self: center;
+    min-block-size: var(--tippflaeche);
+}
+.merken-schalter {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--a-2);
+    min-block-size: var(--tippflaeche);
+    padding: 0 var(--a-1);
+    background: none;
+    border: 0;
+    font: inherit;
+    color: var(--tinte);
+    cursor: pointer;
+    text-align: start;
+}
+.merken-schalter::before {
+    content: "";
+    flex: none;
+    inline-size: 22px;
+    block-size: 22px;
+    border-radius: 6px;
+    border: 2px solid var(--linie-stark);
+}
+.merken-schalter[aria-checked="true"]::before {
+    background: var(--akzent);
+    border-color: var(--akzent);
+}
+/* The tick in the colour for text on the accent (#22): ≥ 3 : 1 in light and dark (white on the light plum of the dark
+   mode had only 1.9 : 1). Drawn as a mask, so it takes the token colour. */
+.merken-schalter[aria-checked="true"]::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(var(--a-1) + 3px);
+    inset-block-start: 50%;
+    inline-size: 16px;
+    block-size: 16px;
+    margin-block-start: -8px;
+    background: var(--auf-akzent);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+        center / 16px no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+        center / 16px no-repeat;
+}
+/* „Was ist neu“ (#32): Karte oben in „Meine“ und Aufklapper unter „Mehr“ */
+.neu-karte {
+    background: var(--akzent-hell);
+    border: 1.5px solid var(--akzent);
+}
+.neu-karte .link-knopf {
+    min-block-size: var(--tippflaeche);
+}
+.neu-punkte {
+    margin: var(--a-2) 0;
+    padding-inline-start: 1.25em;
+}
+.neu-datum {
+    margin: var(--a-3) 0 0;
+    font-size: var(--gr-klein);
+    line-height: var(--zh-klein);
+    color: var(--tinte-leise);
+    font-weight: 600;
+}
+.neu-punkte li + li {
+    margin-block-start: var(--a-1);
+}
+.was-neu {
+    margin-block-start: var(--a-2);
+}
+.was-neu > :not(summary) {
+    margin-inline: var(--a-4);
+}
+.was-neu > :last-child:not(summary) {
+    margin-block-end: var(--a-3);
+}
+.was-neu h3 {
+    margin-block-start: var(--a-3);
+}
+.tabs {
+    display: flex;
+    padding: var(--a-1) var(--a-2) 0;
+    min-block-size: var(--tab-hoehe);
+}
+.tab {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    min-block-size: 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: var(--a-1) 2px;
+    font: inherit;
+    font-size: clamp(15px, 0.8824rem, 17px);
+    line-height: 1.2;
+    font-weight: 500;
+    color: var(--tinte-leise);
+    background: none;
+    border: 0;
+    border-radius: var(--r-knopf);
+    cursor: pointer;
+}
+.tab .pille {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 56px;
+    block-size: 30px;
+    border-radius: var(--r-pille);
+}
+.tab[aria-current="page"] {
+    color: var(--akzent);
+    font-weight: 700;
+}
+.tab[aria-current="page"] .pille {
+    background: var(--akzent-hell);
+}
+/* Active tab not by colour alone (#22, WCAG 1.4.1): filled symbol and bold word, as in the iOS tab bar. Open shapes
+   (magnifier, lines) get a stronger line instead. */
+.tab[aria-current="page"] svg.sym {
+    stroke-width: 2.6;
+}
+.tab[aria-current="page"][data-tab="meine"] svg.sym,
+.tab[aria-current="page"][data-tab="neu"] svg.sym path:first-child,
+.tab[aria-current="page"][data-tab="suchen"] svg.sym circle {
+    fill: currentColor;
+}
+.tab[aria-current="page"][data-tab="suchen"] svg.sym circle {
+    fill-opacity: 0.35;
+}
+/* Beschriftung der Tabs wächst bis 17 px mit (wie die iOS-Tableiste), damit „Neuigkeiten“ nicht mitten im Wort bricht */
+.tab .wort {
+    max-inline-size: 100%;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+/* Large text: „Neue Version da.“ and its buttons may wrap (#22) instead of being cut off at 320 px. */
+:root[data-schrift="gross"] .neue-version-text,
+:root[data-schrift="gross"] .neue-version .knopf {
+    white-space: normal;
+}
+/* Large text (#22): the symbols of a status and of a notice grow with their words, never smaller than before. (The
+   headings grow less than the text at every size, see the tokens --gr-titel … at the top.) */
+:root[data-schrift="gross"] .marke svg.sym {
+    inline-size: max(var(--sym-klein), 1em);
+    block-size: max(var(--sym-klein), 1em);
+}
+:root[data-schrift="gross"] .balken svg.sym {
+    inline-size: max(var(--sym), 1em);
+    block-size: max(var(--sym), 1em);
+}
+:root[data-schrift="gross"] .hinweis-info svg.sym,
+:root[data-schrift="gross"] .vorab-hinweis svg.sym {
+    inline-size: max(var(--sym-mittel), 1em);
+    block-size: max(var(--sym-mittel), 1em);
+}
+/* Large text (#22): a choice gives up some of its inner distance, and above 200 % (34 px, what WCAG 1.4.4 asks for)
+   its text does not grow further – as iOS limits its own controls at the accessibility sizes; so most values stay on
+   one line and long ones need few lines. */
+:root[data-schrift="gross"] select {
+    /* On a narrow screen (320 px) a little smaller still, so „Deutschland“ stays in one piece at 200 %. */
+    font-size: min(1rem, 34px, 9.5vw);
+    padding-inline: 8px 30px;
+    background-position:
+        calc(100% - 16px) 50%,
+        calc(100% - 10px) 50%;
+}
+[dir="rtl"]:root[data-schrift="gross"] select {
+    background-position:
+        10px 50%,
+        16px 50%;
+}
+/* At the largest sizes of iOS (AX5) the text must also be allowed to get narrower than its longest line, and the
+   emergency number may wrap at its spaces – otherwise both stick out of the screen (#22). */
+:root[data-schrift="gross"] .neue-version-text {
+    flex-shrink: 1;
+    min-inline-size: 0;
+}
+:root[data-schrift="gross"] .notdienst-tel > span:first-child {
+    white-space: normal;
+}
+/* Long words without a hyphenation point (substance names, PZN): headings, names and labels may break anywhere as a
+   last resort, so nothing sticks out at large text (WCAG 1.4.10). Flex items with text may shrink below their longest
+   word. Body text keeps break-word with hyphens, so „Dunkel“ is never cut in the middle. */
+h1,
+h2,
+h3,
+summary,
+.name,
+.meta,
+.unterzeile,
+.apo-status,
+.kernaussage {
+    overflow-wrap: anywhere;
+}
+.kopfzeile > *,
+.zeile .mitte > *,
+summary > * {
+    min-inline-size: 0;
+}
+/* Large text (#22, decision of 27.11.2026): the fixed bar must not take the screen. Tabs show only their symbols – the
+   word stays for VoiceOver (visually hidden, still the name of the button); the action bar may wrap. navigation.js
+   sets data-schrift="gross" from the actual text size (Dynamic Type). In a low landscape screen at normal text the tabs
+   show symbol and word side by side (below). */
+/* Invisible 1em box: navigation.js reads the text size from it. */
+.schrift-messung {
+    position: absolute;
+    inset-block-start: 0;
+    inline-size: 1em;
+    block-size: 1em;
+    visibility: hidden;
+    pointer-events: none;
+}
+:root[data-schrift="gross"] .tab .wort {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+:root[data-schrift="gross"] .tab .pille {
+    inline-size: 64px;
+    block-size: 40px;
+}
+:root[data-schrift="gross"] .tab svg.sym {
+    inline-size: 28px;
+    block-size: 28px;
+}
+:root[data-schrift="gross"] .aktionsleiste {
+    flex-wrap: wrap;
+}
+:root[data-schrift="gross"] .aktionsleiste .knopf {
+    flex: 1 1 auto;
+}
+
+/* Bedienelemente, deren Mitte gerade unter den festen Leisten liegt, werden ausgeblendet (app.js),
+   damit nie ein halb verdecktes Element angetippt wird. Sie erscheinen beim Scrollen wieder. */
+.unter-leiste {
+    opacity: 0 !important;
+}
+
+/* Querformat mit wenig Höhe: Leiste kompakter */
+@media (orientation: landscape) and (max-height: 500px) {
+    .tabs {
+        min-block-size: 52px;
+    }
+    .tab {
+        flex-direction: row;
+        gap: var(--a-2);
+        min-block-size: 48px;
+    }
+    .tab .pille {
+        inline-size: 40px;
+        block-size: 28px;
+    }
+    .suchleiste,
+    .aktionsleiste {
+        padding-block-start: var(--a-2);
+    }
+    h1,
+    .titel {
+        font-size: var(--gr-ueberschrift);
+        line-height: var(--zh-ueberschrift);
+    }
+}
+
+/* Hover nur, wo es Hover gibt – nichts hängt davon ab */
+@media (hover: hover) {
+    .zeile:hover,
+    .treffer button:hover {
+        background: var(--flaeche-2);
+    }
+    .knopf:hover {
+        filter: brightness(1.06);
+    }
+    .tab:hover {
+        color: var(--akzent);
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .tab .pille,
+    .segment button {
+        transition: background-color 0.15s ease;
+    }
+}
+
+/* Ergänzungen zum Aufbau */
+.ausklapp-inhalt {
+    padding: 0 var(--a-1) var(--a-4);
+}
+.zeile[aria-expanded="true"] > svg.sym:last-child {
+    transform: rotate(90deg);
+}
+[dir="rtl"] .zeile[aria-expanded="true"] > svg.sym:last-child {
+    transform: scaleX(-1) rotate(90deg);
+}
+#merken.gemerkt svg.sym path {
+    fill: currentColor;
+}
+.karte.leer h2 {
+    font-size: var(--gr-zwischen);
+    line-height: var(--zh-zwischen);
+}
+p.zeile {
+    cursor: default;
+    margin: 0;
+}
+
+/* Kacheln in „Meine“ (#86): wischen zum Entfernen, halten und ziehen zum Sortieren, „Bearbeiten“ ohne Gesten */
+.meine-kopf-zeile {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--a-2);
+    margin-block-end: var(--a-2);
+}
+.meine-kopf .unterzeile,
+.meine-kopf-zeile .unterzeile {
+    margin: 0;
+    font-size: var(--gr-klein);
+    line-height: var(--zh-klein);
+}
+.link-knopf.bearbeiten {
+    min-block-size: var(--tippflaeche);
+    text-decoration: none;
+    padding-inline: var(--a-3);
+    flex: none;
+}
+.karte.meine-kacheln {
+    padding: 0;
+    overflow: hidden;
+    overflow: clip;
+}
+/* The medicines as rows in one card (#93), divided by lines. The line is drawn inside the row (not as a border of the
+   li), so every row is equally high and dragging moves by whole rows (mine-gestures.js). */
+.zeilen.kacheln {
+    display: flex;
+    flex-direction: column;
+}
+.zeilen.kacheln > li + li {
+    border-block-start: 0;
+}
+.zeilen.kacheln > li + li > .kachel-flaeche {
+    box-shadow: inset 0 1px 0 var(--linie);
+}
+.kachel {
+    position: relative;
+}
+.kachel-flaeche {
+    position: relative;
+    z-index: 1;
+    background: var(--flaeche);
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+.kachel-flaeche .zeile {
+    padding: var(--a-3) var(--a-4);
+    border-radius: 0;
+}
+.kachel-hinter {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: flex-end;
+}
+/* Swiping (#90, like iOS): tile and „Entfernen“ are one shape – both clipped by the rounded list item, the corners of
+   the tile at the end square, one shadow for both. „Entfernen“ always starts at the edge of the tile, so there is never
+   a gap: it grows with the finger (--wisch-weite, at least its own width), below that it slides in with the tile, and
+   past the threshold it spreads over the tile to the whole width. (overflow: hidden for Safari before 16.) */
+.kachel.wischen,
+.kachel.offen,
+.kachel.zu {
+    overflow: hidden;
+    overflow: clip;
+}
+/* The focus ring inside (it would be clipped outside), light on the dark area as on „Rückgängig“. */
+.kachel.wischen :focus-visible,
+.kachel.offen :focus-visible,
+.kachel.zu :focus-visible {
+    outline-offset: calc(-1 * (var(--fokus-breite) + var(--fokus-abstand)));
+}
+.wisch-entfernen:focus-visible {
+    outline-color: var(--auf-umgekehrt);
+}
+.kachel.wischen .kachel-flaeche,
+.kachel.offen .kachel-flaeche,
+.kachel.zu .kachel-flaeche,
+.kachel.wischen .kachel-flaeche .zeile,
+.kachel.offen .kachel-flaeche .zeile,
+.kachel.zu .kachel-flaeche .zeile {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+    box-shadow: none;
+}
+.wisch-entfernen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--a-1);
+    inline-size: var(--wisch-weite, var(--wisch-breite));
+    flex: none;
+    translate: var(--wisch-schub, 0px) 0;
+    border: 0;
+    background: var(--flaeche-umgekehrt);
+    color: var(--auf-umgekehrt);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+/* The word stays in one line; the swipe makes „Entfernen“ as wide as it needs (large text, other languages). */
+.wisch-entfernen > span {
+    white-space: nowrap;
+}
+.kachel.ganz .wisch-entfernen {
+    position: relative;
+    z-index: 2;
+    inline-size: 100%;
+    translate: none;
+}
+.kachel.angehoben {
+    z-index: 2;
+}
+.kachel.angehoben .kachel-flaeche {
+    border-radius: var(--r-knopf);
+    scale: 1.03;
+    box-shadow: var(--schatten-gehoben);
+    outline: 1.5px solid var(--linie-stark);
+}
+/* „nach oben“ / „nach unten“ in the edit mode (#93): for keyboards and VoiceOver; visible as soon as something in their
+   row has the focus (also ⊖, so the row does not change size under the finger), otherwise out of sight (the finger uses
+   ⊖ and ≡). */
+.kachel-aktionen {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--a-2);
+    padding: 0 var(--a-4) var(--a-3);
+}
+.kachel:not(:focus-within) .kachel-aktionen {
+    position: absolute;
+    padding: 0;
+}
+.kachel:not(:focus-within) .kachel-aktionen > button {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    min-block-size: 0;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+.kachel-aktionen .knopf {
+    padding-inline: var(--a-2);
+    min-inline-size: 0;
+}
+.knopf.umgekehrt {
+    background: var(--flaeche-umgekehrt);
+    color: var(--auf-umgekehrt);
+    border-color: var(--flaeche-umgekehrt);
+}
+/* Im Bearbeiten-Modus ist die Kachel selbst keine Bedienung */
+.kachel-flaeche .zeile.ruhig {
+    cursor: default;
+}
+@media (hover: hover) {
+    .kachel-flaeche .zeile.ruhig:hover {
+        background: none;
+    }
+}
+/* Große Schrift: die drei Knöpfe untereinander */
+:root[data-schrift="gross"] .kachel-aktionen {
+    grid-template-columns: 1fr;
+}
+.rueckgaengig {
+    position: fixed;
+    z-index: 20;
+    inset-inline: var(--a-4);
+    inset-block-end: calc(var(--dock-hoehe) + var(--a-3));
+    display: flex;
+    align-items: center;
+    gap: var(--a-3);
+    padding-block: var(--a-3);
+    padding-inline: var(--a-5) var(--a-3);
+    border-radius: var(--r-knopf);
+    background: var(--tinte);
+    color: var(--grund);
+    box-shadow: var(--schatten-karte);
+}
+/* Fokusring auf der umgekehrten Leiste in der Farbe des Grunds (Kontrast wie überall) */
+.rueckgaengig :focus-visible {
+    outline-color: var(--grund);
+}
+:root[data-schrift="gross"] .rueckgaengig {
+    flex-wrap: wrap;
+}
+.rueckgaengig > span {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+}
+.rueckgaengig-knopf {
+    flex: none;
+    min-block-size: var(--tippflaeche);
+    min-inline-size: var(--tippflaeche);
+    padding: 0 var(--a-3);
+    border: 0;
+    border-radius: var(--r-klein);
+    background: var(--akzent-hell);
+    color: var(--akzent);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .kachel-flaeche {
+        transition: transform 0.18s ease-out;
+    }
+    .kachel.wischen .kachel-flaeche,
+    .kachel.angehoben .kachel-flaeche {
+        transition: none;
+    }
+    /* „Entfernen“ follows the finger directly; it snaps to 112 px and spreads over the whole width with a transition. */
+    .wisch-entfernen {
+        transition:
+            inline-size 0.18s ease-out,
+            translate 0.18s ease-out;
+    }
+    .kachel.wischen:not(.ganz) .wisch-entfernen {
+        transition: none;
+    }
+    .zeilen.sortieren > .kachel:not(.angehoben) {
+        transition: transform 0.18s ease-out;
+    }
+}
+
+/* Vorabversion eines Pull Requests (#76): gut sichtbar oben, kein Status, keine Warnfarbe */
+.vorab-hinweis {
+    display: flex;
+    gap: var(--a-2);
+    align-items: flex-start;
+    margin-block: var(--a-3);
+    margin-inline: 0;
+    padding: var(--a-3) var(--a-4);
+    border: 1.5px solid var(--akzent);
+    border-radius: var(--r-knopf);
+    background: var(--akzent-hell);
+    color: var(--tinte);
+    font-size: var(--gr-klein);
+    line-height: var(--zh-klein);
+    font-weight: 600;
+}
+.vorab-hinweis svg.sym {
+    flex: none;
+    color: var(--akzent);
+    inline-size: var(--sym-mittel);
+    block-size: var(--sym-mittel);
+    margin-block-start: 1px;
+}
+
+/* Mein Produkt kompakt (#87): eine Karte – Marke „Testdaten“, Name, Angaben-Zeile, Status, leise PZN und Stand */
+.produktkarte {
+    display: flex;
+    flex-direction: column;
+    gap: var(--a-3);
+}
+.produktkarte > * {
+    margin: 0;
+}
+.produktkarte > .marke {
+    align-self: flex-start;
+}
+.produktkarte .produkt-zeile {
+    margin-block-start: calc(-1 * var(--a-2));
+}
+.produktkarte .produkt-meta {
+    font-size: var(--gr-klein);
+    line-height: var(--zh-klein);
+}
+.produktkarte .link-knopf {
+    align-self: flex-start;
+    min-block-size: var(--tippflaeche);
+    padding-inline: 0;
+}
+.aktionsleiste .knopf.weitere,
+:root[data-schrift="gross"] .aktionsleiste .knopf.weitere {
+    flex: 0 0 auto;
+    min-inline-size: 56px;
+    padding-inline: var(--a-3);
+}
+/* „Apotheke finden“ keeps its words whole: when the row is too narrow (320 px, „Merken“ beside it, large text) it moves
+   to a row of its own over the full width instead of breaking „Apotheke“ into pieces (design and accessibility review). */
+.aktionsleiste .knopf.apotheke-finden {
+    flex: 1 0 auto;
+    max-inline-size: 100%;
+}
+/* Field and „Umbenennen“ in the sheet behind „…“: a form, so Return renames as well. */
+.blatt .pzn-umbenennen {
+    display: flex;
+    flex-direction: column;
+    gap: var(--a-3);
+}
+
+/* ---------- „Meine“ schlank (#93), Suchen und Neuigkeiten ---------- */
+/* Round status circle: symbol in the colour of the status on its light tone; the word stands next to it. */
+.status-kreis {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--status-kreis);
+    block-size: var(--status-kreis);
+    border-radius: var(--r-pille);
+    background: var(--flaeche-2);
+    color: var(--tinte);
+}
+.status-kreis svg.sym {
+    inline-size: var(--sym-klein);
+    block-size: var(--sym-klein);
+}
+.status-kreis.gut {
+    background: var(--gut-hell);
+    color: var(--gut);
+}
+.status-kreis.achtung {
+    background: var(--achtung-hell);
+    color: var(--achtung);
+}
+.status-kreis.kritisch {
+    background: var(--kritisch-hell);
+    color: var(--kritisch);
+}
+.zeile .status-zeile {
+    font-size: var(--gr-klein);
+    line-height: var(--zh-klein);
+    color: var(--tinte-leise);
+}
+.status-wort {
+    font-weight: 600;
+}
+.status-wort.gut {
+    color: var(--gut);
+}
+.status-wort.achtung {
+    color: var(--achtung);
+}
+.status-wort.kritisch {
+    color: var(--kritisch);
+}
+.status-wort.info {
+    color: var(--tinte);
+}
+/* Switch „Liste | Dosierer“: the current part white, as the switches under „Mehr“. */
+.segment.ansicht {
+    margin-block-end: var(--a-3);
+}
+.segment.ansicht button {
+    font-size: var(--gr-text);
+}
+.segment.ansicht button[aria-current="true"] {
+    background: var(--flaeche);
+    box-shadow: var(--schatten-karte);
+    font-weight: 700;
+    /* as the switches under „Mehr“: visible also in the dark, where cards have no shadow (≥ 3:1) */
+    outline: 1.5px solid var(--akzent);
+    outline-offset: -1.5px;
+}
+.segment.ansicht button[aria-current="true"]:focus-visible {
+    outline: var(--fokus-breite) solid var(--akzent);
+    outline-offset: var(--fokus-abstand);
+}
+/* Rows in one card (#93): the focus ring lies inside the row, so neither the card nor the next row cuts it off. */
+.karte.meine-kacheln .zeile:focus-visible,
+.treffer button:focus-visible {
+    outline-offset: calc(-1 * (var(--fokus-breite) + var(--fokus-abstand)));
+}
+/* A tall row (the statement of a strength): the circle stays at the name and the status word. */
+.staerken .status-kreis,
+.treffer .status-kreis {
+    align-self: flex-start;
+}
+/* Edit mode in the style of iOS: ⊖ at the start, ≡ at the end. */
+.entfernen-rund {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--tippflaeche);
+    block-size: var(--tippflaeche);
+    margin-inline-start: calc(-1 * var(--a-2));
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--tinte);
+    cursor: pointer;
+}
+.entfernen-rund svg.sym {
+    inline-size: var(--sym);
+    block-size: var(--sym);
+}
+.entfernen-rund .quer {
+    stroke: var(--flaeche);
+}
+.griff {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--tippflaeche);
+    block-size: var(--tippflaeche);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--tinte-leise);
+    touch-action: none;
+    cursor: grab;
+}
+.link-knopf.plus,
+.leer-knoepfe .knopf {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--a-2);
+}
+.link-knopf.plus {
+    min-block-size: var(--tippflaeche);
+    max-inline-size: 100%;
+    text-decoration: none;
+    text-align: start;
+    /* at the largest text sizes the words break inside the button instead of running out (#22) */
+    overflow-wrap: anywhere;
+}
+.leer-knoepfe {
+    display: flex;
+    flex-direction: column;
+    gap: var(--a-2);
+    margin-block-start: var(--a-4);
+}
+/* „Lage heute“ in „Neuigkeiten“: number and words side by side. */
+.karte.lage .kennzahl-satz {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--a-1) var(--a-3);
+    margin: 0 0 var(--a-2);
+}
+.karte.lage .kennzahl {
+    display: inline;
+    margin: 0;
+    font-size: var(--gr-titel);
+    line-height: var(--zh-titel);
+}
+.karte.lage .kennzahl-text {
+    display: flex;
+    flex: 1 1 10rem;
+    flex-direction: column;
+    min-inline-size: 0;
+}
+.karte.lage .kennzahl-text .status {
+    font-weight: 600;
+}
+.karte.lage .kennzahl-text .leise {
+    font-size: var(--gr-klein);
+    line-height: var(--zh-klein);
+    color: var(--tinte-leise);
+}
+
+/* ---------- The page of a medicine (#74) ---------- */
+.medikament-kopf .leise {
+    margin: var(--a-1) 0 0;
+}
+/* The line in the dosing box below a strength: capsule, plan, „Ändern“/„Einplanen“ – indented like the name. */
+.plan-zeile {
+    display: flex;
+    align-items: center;
+    gap: var(--a-2);
+    padding-block-end: var(--a-1);
+    padding-inline: calc(var(--a-4) + var(--status-kreis) + var(--a-3)) var(--a-4);
+    font-size: var(--gr-klein);
+    line-height: var(--zh-klein);
+    color: var(--tinte-leise);
+}
+.plan-zeile > svg.sym {
+    flex: none;
+    inline-size: var(--sym-klein);
+    block-size: var(--sym-klein);
+}
+.plan-zeile .plan-text {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+}
+.plan-zeile .link-knopf {
+    flex: none;
+    min-block-size: var(--tippflaeche);
+}
+/* „75 µg entfernen“ for the keyboard and VoiceOver: out of sight until it has the focus (the finger swipes). */
+.staerke-entfernen:not(:focus) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    min-block-size: 0;
+    min-inline-size: 0;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+.staerke-entfernen:focus {
+    margin: 0 var(--a-4) var(--a-3);
+}
+/* „Nicht mehr merken“: dark red with the trash can (approved design). */
+.knopf.gefahr {
+    color: var(--gefahr);
+    border-color: var(--gefahr);
+}
+
+/* ---------- Dosierer (#25) ---------- */
+/* Today: one row per time – the time and its medicines, „Abhaken“ / „✓ Genommen“ at the end. */
+.dosierer-zeit {
+    display: flex;
+    align-items: center;
+    gap: var(--a-3);
+    min-block-size: calc(var(--tippflaeche) + 2 * var(--a-3));
+    padding: var(--a-3) var(--a-4);
+}
+.dosierer-zeit .mitte {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--a-1) / 2);
+}
+.dosierer-zeit .zeit-kopf {
+    font-size: var(--gr-klein);
+    line-height: var(--zh-klein);
+    font-weight: 700;
+    color: var(--tinte-leise);
+    font-variant-numeric: tabular-nums;
+}
+.dosierer-zeit.genommen .mitte {
+    color: var(--tinte-leise);
+}
+.abhaken {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--a-1);
+    min-inline-size: calc(2 * var(--tippflaeche) + var(--a-3));
+    min-block-size: var(--tippflaeche);
+    padding: 0 var(--a-3);
+    border: 2px solid var(--akzent);
+    border-radius: var(--r-pille);
+    background: var(--flaeche);
+    color: var(--akzent);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+.abhaken.genommen {
+    /* still a button: a quiet frame shows it can be undone */
+    border-color: var(--linie-stark);
+    color: var(--gut);
+}
+.abhaken svg.sym {
+    inline-size: var(--sym-klein);
+    block-size: var(--sym-klein);
+}
+.dosierer-offen {
+    margin: var(--a-2) 0 0;
+}
+/* Edit mode: ⊖, name and time of day as fields, the medicines with step buttons, „+ Medikament“. */
+.dosierer-zeit.bearbeiten {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--a-1);
+    padding: var(--a-2) var(--a-4);
+}
+.zeit-felder {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--a-2);
+}
+.dosierer-zeit .zeit-name,
+.dosierer-zeit .zeit-uhr {
+    min-block-size: var(--tippflaeche);
+    padding: 0 var(--a-3);
+    border: 0;
+    border-radius: var(--r-klein);
+    background: var(--flaeche-2);
+    color: var(--tinte);
+    font: inherit;
+    /* never below 16 px: Safari would zoom in when the field is tapped */
+    font-size: max(16px, 1rem);
+    font-weight: 700;
+    /* the beige field stays visible on the card, also in the dark */
+    box-shadow: inset 0 0 0 1.5px var(--linie-stark);
+}
+.dosierer-zeit .zeit-name::placeholder {
+    color: var(--tinte-leise);
+    opacity: 1;
+}
+.dosierer-zeit .zeit-name {
+    flex: 1 1 6em;
+    min-inline-size: min(6em, 100%);
+}
+.dosierer-zeit .zeit-uhr {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+}
+.dosis-zeile {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--a-2) var(--a-3);
+    min-block-size: var(--tippflaeche);
+    padding-inline-start: var(--tippflaeche);
+}
+.dosis-zeile .name {
+    flex: 1 1 10em;
+    min-inline-size: 0;
+}
+.dosierer-zeit.bearbeiten .link-knopf.plus {
+    align-self: flex-start;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+    padding-inline-start: var(--tippflaeche);
+}
+/* The step button „− 1 +“ in half steps; no amount is a quiet „–“. */
+.stepper {
+    flex: none;
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--a-1);
+    padding: calc(var(--a-1) / 2);
+    border-radius: var(--r-pille);
+    background: var(--flaeche-2);
+}
+.stepper-knopf {
+    /* grows with the text, never below 44 pt */
+    min-inline-size: var(--tippflaeche);
+    min-block-size: var(--tippflaeche);
+    padding: 0 0.3em;
+    line-height: 1;
+    border: 0;
+    border-radius: var(--r-pille);
+    background: var(--flaeche);
+    color: var(--tinte);
+    font: inherit;
+    font-size: var(--gr-zwischen);
+    font-weight: 700;
+    cursor: pointer;
+}
+.stepper-knopf:disabled {
+    color: var(--tinte-leise);
+    cursor: default;
+}
+.stepper-wert {
+    min-inline-size: 2.2em;
+    text-align: center;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.stepper-wert.ohne {
+    color: var(--tinte-leise);
+}
+/* The sheet „Einplanen“: one row per time. */
+.plan-blatt-zeile {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--a-2) var(--a-3);
+    min-block-size: var(--tippflaeche);
+    padding-block: var(--a-2);
+}
+.plan-blatt-zeile .mitte {
+    flex: 1 1 4em;
+    min-inline-size: 0;
+    display: flex;
+    flex-direction: column;
+}
+.plan-blatt-zeile .meta {
+    font-size: var(--gr-klein);
+    line-height: var(--zh-klein);
+    color: var(--tinte-leise);
+}
+.wahl-liste .zeile > svg.sym {
+    color: var(--akzent);
+}
+/* The line in the dosing box on the page of a pack: no status circle in front of it. */
+.produktkarte .plan-zeile {
+    padding-inline: 0;
+    padding-block: var(--a-2) 0;
+}
